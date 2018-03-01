@@ -1,11 +1,13 @@
 The Test Tree Explorer and the Test Code Lens were created in a way to allow multiple test framework to run without having to touch basic ui code.
 The protocol is currently under development but here is how it work until now. If you would like to contribute with another framework please open an issue and we can discuss.
 
-//ADD image
+![](https://github.com/gfrancischini/vscode-unit-test/blob/master/resources/doc/unittestprotocol.png)
 
 ## Implement your own Test Language Server
 
 ## Protocol
+
+The protocol implementation is similar to the [Visual Studio Code Language Server](https://github.com/Microsoft/language-server-protocol/blob/gh-pages/specification.md)
 
 ### Base Protocol
 
@@ -52,29 +54,29 @@ The test case update notification message is sent from the server to the client 
 
 Notification:
 
-method: 'testCaseUpdate'
-params: `TestCaseUpdateParams`
+* method: 'testCaseUpdate'
+* params: `TestCaseUpdateParams`
 
 #### DataOutputNotification
 The data output notification message is sent from the server to the client for writing data to the output panel
 
 Notification:
 
-method: 'dataOutput'
-params: `DataOutputParams`
+* method: 'dataOutput'
+* params: `DataOutputParams`
 
 #### DebugInformationNotification
 The debug information notification message is sent from the server to the client with informations regarding the settings to start the debug
 Notification:
 
-method: 'debugInformation'
-params: `DebugInformationParams`
+* method: 'debugInformation'
+* params: `DebugInformationParams`
 
 #### CancelNotification
 The cancel notification message is sent from the client to the server when a request is cancelled
 
 Notification:
 
-method: 'cancel'
-params: `CancelNotification`
+* method: 'cancel'
+* params: `CancelNotification`
 
